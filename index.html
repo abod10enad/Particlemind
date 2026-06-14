@@ -1,0 +1,314 @@
+```html
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>منصة @particlemind العلمية</title>
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Google Fonts (Cairo) -->
+    <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@300;400;600;700;900&display=swap" rel="stylesheet">
+    <!-- Chart.js for High Performance Plotting -->
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <!-- FontAwesome for Premium Physics & Tech Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    
+    <style>
+        body {
+            font-family: 'Cairo', sans-serif;
+            background: radial-gradient(circle at center, #0B0F19 0%, #030712 100%);
+            color: #E2E8F0;
+            overflow-x: hidden;
+        }
+        .glow-cyan {
+            box-shadow: 0 0 20px rgba(6, 182, 212, 0.25);
+        }
+        .glow-purple {
+            box-shadow: 0 0 20px rgba(168, 85, 247, 0.25);
+        }
+        .glassmorphism {
+            background: rgba(15, 23, 42, 0.65);
+            backdrop-filter: blur(12px);
+            border: 1px solid rgba(255, 255, 255, 0.08);
+        }
+        /* Custom scrollbar */
+        ::-webkit-scrollbar {
+            width: 8px;
+        }
+        ::-webkit-scrollbar-track {
+            background: #030712;
+        }
+        ::-webkit-scrollbar-thumb {
+            background: #1F2937;
+            border-radius: 4px;
+        }
+        ::-webkit-scrollbar-thumb:hover {
+            background: #3B82F6;
+        }
+    </style>
+</head>
+<body class="min-h-screen flex flex-col justify-between selection:bg-cyan-500 selection:text-slate-900">
+
+    <!-- شريط التنقل العلوي -->
+    <header class="glassmorphism sticky top-0 z-50 px-6 py-4 border-b border-slate-800">
+        <div class="max-w-7xl mx-auto flex flex-col md:flex-row justify-between items-center gap-4">
+            <div class="flex items-center gap-3">
+                <div class="w-12 h-12 rounded-full bg-gradient-to-tr from-cyan-500 to-purple-600 flex items-center justify-center glow-cyan animate-pulse">
+                    <i class="fa-solid fa-atom text-white text-2xl"></i>
+                </div>
+                <div>
+                    <h1 class="text-xl md:text-2xl font-black bg-gradient-to-r from-cyan-400 via-sky-400 to-purple-500 bg-clip-text text-transparent">
+                        منصة @particlemind العلمية
+                    </h1>
+                    <p class="text-xs text-slate-400">بوابة فيزياء الجسيمات والتحليل المتقدم لبيانات CERN</p>
+                </div>
+            </div>
+
+            <!-- أزرار التنقل بين المشاريع والأقسام -->
+            <nav class="flex flex-wrap items-center gap-2 bg-slate-950/60 p-1.5 rounded-xl border border-slate-800">
+                <button onclick="switchTab('cern-tab')" id="btn-cern-tab" class="tab-btn px-4 py-2 rounded-lg text-sm font-semibold transition-all duration-300 bg-gradient-to-r from-cyan-500 to-sky-600 text-white glow-cyan">
+                    <i class="fa-solid fa-chart-line ml-1.5"></i>محلل بيانات CERN
+                </button>
+                <button onclick="switchTab('standard-model-tab')" id="btn-standard-model-tab" class="tab-btn px-4 py-2 rounded-lg text-sm font-semibold text-slate-400 hover:text-white transition-all duration-300">
+                    <i class="fa-solid fa-table-cells-large ml-1.5"></i>النموذج دون الذري
+                </button>
+                <button onclick="switchTab('about-tab')" id="btn-about-tab" class="tab-btn px-4 py-2 rounded-lg text-sm font-semibold text-slate-400 hover:text-white transition-all duration-300">
+                    <i class="fa-solid fa-user-astronaut ml-1.5"></i>من نحن؟
+                </button>
+            </nav>
+        </div>
+    </header>
+
+    <!-- المحتوى الرئيسي للمنصة -->
+    <main class="flex-grow max-w-7xl w-full mx-auto px-4 py-8">
+
+        <!-- ================= القسم الأول: محلل بيانات مصادم الهادرونات CERN ================= -->
+        <section id="cern-tab" class="tab-content block space-y-6">
+            <div class="grid grid-cols-1 lg:grid-cols-3 gap-6">
+                <!-- لوحة التحكم ورفع الملفات -->
+                <div class="lg:col-span-1 glassmorphism p-6 rounded-2xl flex flex-col justify-between space-y-6 border border-cyan-500/20">
+                    <div>
+                        <div class="flex items-center gap-2 mb-4">
+                            <i class="fa-solid fa-cloud-arrow-up text-cyan-400 text-xl"></i>
+                            <h2 class="text-lg font-bold">تحميل ومعالجة الاصطدامات</h2>
+                        </div>
+                        <p class="text-sm text-slate-400 mb-6 leading-relaxed">
+                            قم برفع ملف البيانات الخام الخاص بمصادم الهادرونات الكبير (CERN LHC). تدعم المنصة صيغ <code class="text-cyan-300">.csv</code>, <code class="text-cyan-300">.txt</code> أو ملفات البيانات المستخرجة التي تحتوي على قيم طاقات الاصطدام وعدد الأحداث.
+                        </p>
+
+                        <!-- منطقة السحب والإفلات وتحديد الملف -->
+                        <div class="border-2 border-dashed border-slate-700 hover:border-cyan-500/50 rounded-xl p-6 text-center cursor-pointer transition-all duration-300 bg-slate-950/40" id="drop-zone">
+                            <input type="file" id="file-input" class="hidden" accept=".csv,.txt">
+                            <i class="fa-solid fa-circle-nodes text-4xl text-slate-500 mb-3 animate-bounce"></i>
+                            <p class="text-sm font-semibold text-slate-300">اسحب ملف بيانات CERN هنا</p>
+                            <p class="text-xs text-slate-500 mt-1">أو اضغط للتصفح من جهازك</p>
+                        </div>
+
+                        <!-- توليد عينات محاكاة ثقيلة لعدم وجود ملف حقيقي -->
+                        <div class="mt-4">
+                            <button onclick="generateMockCernData()" class="w-full py-3 px-4 bg-slate-800 hover:bg-slate-700 text-cyan-400 hover:text-cyan-300 text-xs font-bold rounded-xl border border-cyan-500/30 transition-all duration-300 flex items-center justify-center gap-2">
+                                <i class="fa-solid fa-microchip"></i>
+                                توليد ملف محاكاة ثقيل (5000 نقطة طاقة)
+                            </button>
+                        </div>
+                    </div>
+
+                    <!-- إحصائيات المعالجة سريعة القراءة -->
+                    <div class="bg-slate-950/80 p-4 rounded-xl border border-slate-800 text-xs space-y-2">
+                        <div class="flex justify-between">
+                            <span class="text-slate-400">حالة محلل البيانات:</span>
+                            <span class="text-emerald-400 font-bold" id="status-text">جاهز للاستقبال</span>
+                        </div>
+                        <div class="flex justify-between">
+                            <span class="text-slate-400">عدد النقاط المعالجة:</span>
+                            <span class="text-cyan-400 font-bold" id="points-count">0 / 5000</span>
+                        </div>
+                        <div class="flex justify-between">
+                            <span class="text-slate-400">نوع التحليل:</span>
+                            <span class="text-purple-400 font-bold">بنية رنين الطاقة (Resonance)</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- شاشة الرسم البياني للطاقة ثنائية الأبعاد -->
+                <div class="lg:col-span-2 glassmorphism p-6 rounded-2xl flex flex-col justify-between border border-purple-500/20">
+                    <div>
+                        <div class="flex justify-between items-center mb-4">
+                            <div class="flex items-center gap-2">
+                                <i class="fa-solid fa-chart-area text-purple-400 text-xl"></i>
+                                <h2 class="text-lg font-bold">مخطط طاقة الجسيمات الاصطدامي (GeV)</h2>
+                            </div>
+                            <span class="text-xs bg-purple-500/10 text-purple-300 border border-purple-500/20 px-3 py-1 rounded-full font-bold">
+                                دقة المعالجة الفائقة: 5000 نقطة
+                            </span>
+                        </div>
+                        
+                        <!-- حاوية الرسم البياني -->
+                        <div class="relative w-full h-[320px] md:h-[400px] flex items-center justify-center bg-slate-950/30 rounded-xl border border-slate-800/80 p-2">
+                            <canvas id="cernChart"></canvas>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- لوحة الملاحظات الفائقة والذكاء الاصطناعي للاكتشافات -->
+            <div class="glassmorphism p-6 rounded-2xl border border-amber-500/20">
+                <div class="flex items-center gap-2 mb-4">
+                    <i class="fa-solid fa-wand-magic-sparkles text-amber-400 text-xl animate-pulse"></i>
+                    <h3 class="text-base font-bold text-amber-400">نظام الملاحظات ورصد الانحرافات والشذوذ الفيزيائي</h3>
+                </div>
+                <div id="ai-insights" class="bg-slate-950/90 p-5 rounded-xl border border-slate-800 leading-relaxed text-sm text-slate-300 min-h-[100px] flex items-center justify-center">
+                    <div class="text-center text-slate-500">
+                        <i class="fa-solid fa-chart-pie text-3xl mb-2 block"></i>
+                        بانتظار رفع ملف بيانات CERN أو توليد المحاكاة للبدء في تشغيل فحص الكتلة الساكنة وكشف بوزونات الرنين الشاذة...
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ================= القسم الثاني: جدول النموذج دون الذري المطور ================= -->
+        <section id="standard-model-tab" class="tab-content hidden space-y-6">
+            <div class="text-center max-w-2xl mx-auto space-y-2 mb-8">
+                <span class="text-xs font-bold text-purple-400 uppercase tracking-widest bg-purple-950/60 px-3 py-1 rounded-full border border-purple-800">اللبنات الأساسية للكون</span>
+                <h2 class="text-3xl font-black">النموذج القياسي لفيزياء الجسيمات</h2>
+                <p class="text-sm text-slate-400">انقر على أي جسيم لتشريح تاريخه، تفاصيله الدقيقة وقيمه القياسية والكمومية.</p>
+            </div>
+
+            <!-- شبكة تفاعلية عريضة ومذهلة للنموذج القياسي -->
+            <div class="grid grid-cols-1 lg:grid-cols-4 gap-6">
+                <!-- لوحة عرض تفاصيل الجسيم المختار -->
+                <div class="lg:col-span-1 glassmorphism p-6 rounded-2xl border border-cyan-500/20 flex flex-col justify-between min-h-[400px]" id="particle-details-panel">
+                    <div id="particle-details-content" class="space-y-6">
+                        <div class="text-center py-8 text-slate-500">
+                            <i class="fa-solid fa-hand-pointer text-4xl mb-3 block text-cyan-500/50 animate-bounce"></i>
+                            <p class="font-bold">اختر جسيماً من الجدول</p>
+                            <p class="text-xs mt-1">لاستكشاف تفاصيله الهيكلية والكمية</p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- جدول الجسيمات -->
+                <div class="lg:col-span-3 grid grid-cols-2 md:grid-cols-4 gap-4" id="particles-grid">
+                    <!-- سيتم حقن كروت الجسيمات برمجياً هنا لديناميكية الاستخدام والجمال البصري -->
+                </div>
+            </div>
+        </section>
+
+        <!-- ================= القسم الثالث: من نحن (عبدالله عناد) ================= -->
+        <section id="about-tab" class="tab-content hidden">
+            <div class="max-w-4xl mx-auto glassmorphism rounded-2xl p-6 md:p-10 border border-cyan-500/20 shadow-2xl relative overflow-hidden">
+                <!-- خلفية فنية خفيفة -->
+                <div class="absolute -right-20 -bottom-20 w-80 h-80 rounded-full bg-cyan-500/10 blur-3xl"></div>
+                <div class="absolute -left-20 -top-20 w-80 h-80 rounded-full bg-purple-500/10 blur-3xl"></div>
+
+                <div class="relative z-10 flex flex-col md:flex-row gap-8 items-center md:items-start">
+                    <!-- الصورة التعبيرية للبروفايل المهني في الفيزياء -->
+                    <div class="w-40 h-40 md:w-48 md:h-48 rounded-2xl bg-gradient-to-tr from-cyan-500 via-sky-600 to-purple-600 p-1 glow-cyan flex-shrink-0">
+                        <div class="w-full h-full bg-slate-900 rounded-2xl flex flex-col items-center justify-center text-center p-3">
+                            <i class="fa-solid fa-user-astronaut text-5xl text-cyan-400 mb-2"></i>
+                            <span class="text-sm font-black text-white">عبدالله عناد</span>
+                            <span class="text-[10px] text-slate-400">مواليد 2010</span>
+                        </div>
+                    </div>
+
+                    <!-- النصوص والمعلومات الشخصية -->
+                    <div class="flex-grow space-y-4">
+                        <div class="flex flex-wrap items-center gap-2">
+                            <h2 class="text-2xl md:text-3xl font-black text-white">الباحث المستقل عبد الله عناد</h2>
+                            <span class="text-xs bg-cyan-500/10 text-cyan-300 border border-cyan-500/30 px-3 py-1 rounded-full font-bold">طالب إلكتروني مستقل في الفيزياء</span>
+                        </div>
+                        
+                        <div class="flex items-center gap-2 text-slate-300 text-sm">
+                            <i class="fa-solid fa-graduation-cap text-cyan-400"></i>
+                            <span>جامعة جنيف (متابع للمناهج والأبحاث المستقلة)</span>
+                        </div>
+
+                        <p class="text-sm text-slate-400 leading-relaxed">
+                            فيزيائي واعد وشغوف جداً، أستكشف أسرار الكون من خلال دراسة معمقة وتفاعلية لفيزياء الجسيمات، الفيزياء النووية، والفيزياء النسبية، بالإضافة إلى فيزياء الكم. أمزج بين الفهم النظري المتين للكون والقدرة البرمجية والهندسية عبر تصميم نماذج أردوينو الذكية، وصناعة المحتوى العلمي الفاخر على منصات التواصل الاجتماعي.
+                        </p>
+
+                        <!-- المهارات والخبرات -->
+                        <div class="grid grid-cols-1 sm:grid-cols-2 gap-3 pt-2">
+                            <div class="bg-slate-950/50 p-3 rounded-xl border border-slate-800 flex items-center gap-3">
+                                <i class="fa-solid fa-microchip text-purple-400 text-lg"></i>
+                                <div>
+                                    <h4 class="text-xs font-bold text-slate-300">مشاريع الأردوينو</h4>
+                                    <p class="text-[10px] text-slate-500">خبرة مهنية في الربط العتادي والحسي</p>
+                                </div>
+                            </div>
+                            <div class="bg-slate-950/50 p-3 rounded-xl border border-slate-800 flex items-center gap-3">
+                                <i class="fa-solid fa-wand-magic-sparkles text-cyan-400 text-lg"></i>
+                                <div>
+                                    <h4 class="text-xs font-bold text-slate-300">هندسة الأوامر (Prompting)</h4>
+                                    <p class="text-[10px] text-slate-500">التعامل مع نماذج الذكاء الاصطناعي</p>
+                                </div>
+                            </div>
+                            <div class="bg-slate-950/50 p-3 rounded-xl border border-slate-800 flex items-center gap-3">
+                                <i class="fa-solid fa-atom text-emerald-400 text-lg"></i>
+                                <div>
+                                    <h4 class="text-xs font-bold text-slate-300">الكم ومصادمات الهادرونات</h4>
+                                    <p class="text-[10px] text-slate-500">تحليل مسارات الجسيمات الفرعية</p>
+                                </div>
+                            </div>
+                            <div class="bg-slate-950/50 p-3 rounded-xl border border-slate-800 flex items-center gap-3">
+                                <i class="fa-solid fa-compass text-amber-400 text-lg"></i>
+                                <div>
+                                    <h4 class="text-xs font-bold text-slate-300">النسبية والفيزياء الكونية</h4>
+                                    <p class="text-[10px] text-slate-500">فهم الزمكان ومعادلات آينشتاين</p>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- الروابط والشبكات الاجتماعية -->
+                        <div class="pt-4 border-t border-slate-800 flex flex-wrap gap-4 items-center justify-between">
+                            <span class="text-xs text-slate-400">تابع مسيرتي العلمية عبر المنصات التالية:</span>
+                            <div class="flex gap-3">
+                                <a href="https://instagram.com/abod10enad" target="_blank" class="px-4 py-2 bg-gradient-to-r from-pink-500 to-rose-600 hover:from-pink-600 hover:to-rose-700 text-white rounded-xl text-xs font-bold transition-all duration-300 flex items-center gap-1.5">
+                                    <i class="fa-brands fa-instagram text-sm"></i>
+                                    abod10enad@
+                                </a>
+                                <a href="https://instagram.com/particlemind" target="_blank" class="px-4 py-2 bg-slate-900 hover:bg-slate-800 border border-purple-500/30 text-purple-300 hover:text-purple-200 rounded-xl text-xs font-bold transition-all duration-300 flex items-center gap-1.5">
+                                    <i class="fa-brands fa-instagram text-sm"></i>
+                                    particlemind@
+                                </a>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+    </main>
+
+    <!-- تذييل المنصة مع إشارة ذكية للعلامة التجارية -->
+    <footer class="glassmorphism py-4 border-t border-slate-900 mt-12">
+        <div class="max-w-7xl mx-auto px-6 flex flex-col sm:flex-row justify-between items-center text-xs text-slate-500 gap-2">
+            <p>© 2026 جميع الحقوق محفوظة لمنصة <strong class="text-cyan-400">@particlemind</strong> العلمية</p>
+            <p>تطوير مهندس الأوامر المبدع: <span class="text-purple-400 font-bold">عبدالله عناد</span></p>
+        </div>
+    </footer>
+
+    <!-- سكريبت تشغيل المنصة والمنطق البرمجي بأعلى أداء -->
+    <script>
+        // تفعيل تبويبات المنصة
+        function switchTab(tabId) {
+            document.querySelectorAll('.tab-content').forEach(el => el.classList.add('hidden'));
+            document.getElementById(tabId).classList.remove('hidden');
+
+            document.querySelectorAll('.tab-btn').forEach(btn => {
+                btn.className = "tab-btn px-4 py-2 rounded-lg text-sm font-semibold text-slate-400 hover:text-white transition-all duration-300";
+            });
+
+            const activeBtn = document.getElementById(`btn-${tabId}`);
+            if (tabId === 'cern-tab') {
+                activeBtn.className = "tab-btn px-4 py-2 rounded-lg text-sm font-semibold transition-all duration-300 bg-gradient-to-r from-cyan-500 to-sky-600 text-white glow-cyan";
+            } else if (tabId === 'standard-model-tab') {
+                activeBtn.className = "tab-btn px-4 py-2 rounded-lg text-sm font-semibold transition-all duration-300 bg-gradient-to-r from-purple-500 to-pink-600 text-white glow-purple";
+            } else {
+                activeBtn.className = "tab-btn px-4 py-2 rounded-lg text-sm font-semibold transition-all duration-300 bg-gradient-to-r from-slate-700 to-slate-800 text-white";
+            }
+        }
+
+        // ================= برمجة محلل بيانات CERN والـ 5000 نقطة طاقة =================
+        let c
